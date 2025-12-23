@@ -21,8 +21,7 @@ public class TargetConfig
     public RandomValueType targetType;
 }
 
-
-public class DigitalSPRandom : MonoBehaviour
+public class RandomValue : MonoBehaviour
 {
     [Header("Timing")]
     [Tooltip("Time interval (in seconds) between each random update")]

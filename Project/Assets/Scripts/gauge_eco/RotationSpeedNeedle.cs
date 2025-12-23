@@ -1,10 +1,12 @@
 using UnityEngine;
 
-public class RotationNeedle : MonoBehaviour
+public class RotationSpeedNeedle : MonoBehaviour
 {
     public int speed = 0;
-    public float angleAt0 = 0;
-    public float angleAt260 = 180f;
+    public int minValue = 0;
+    public int maxValue = 100;
+    public float angleAtMin = 0;
+    public float angleAtMax = 180f;
 
     private int currentSpeed = -1;
     public void SetSpeed(int newSpeed)
@@ -24,7 +26,7 @@ public class RotationNeedle : MonoBehaviour
         if (currentSpeed != speed)
         {
             currentSpeed = speed;
-            float angle = angleAt0 + (angleAt260 - angleAt0) * ((float)speed / 260f);
+            float angle = angleAtMin + (angleAtMax - angleAtMin) * ((float)(speed-minValue) / (maxValue-minValue));
             transform.localEulerAngles = new Vector3(0, 0, angle);
         }
     }

@@ -3,9 +3,11 @@ using UnityEngine.UI;
 
 public class SpeedBarControl : MonoBehaviour
 {   
-    public float fillAt0 = 0.1f;
-    public float fillAt260 = 0.9f;
     public int speed = 0;
+    public int minSpeed = 0;
+    public int maxSpeed = 260;
+    public float fillAtMin = 0.1f;
+    public float fillAtMax = 0.9f;
     private int currentSpeed = -1;
     public void SetSpeed(int newSpeed)
     {
@@ -28,7 +30,7 @@ public class SpeedBarControl : MonoBehaviour
         if (currentSpeed != speed)
         {
             currentSpeed = speed;
-            image.fillAmount = fillAt0 + (fillAt260 - fillAt0) * (float)speed / 260;
+            image.fillAmount = fillAtMin + (fillAtMax - fillAtMin) * (float)(speed-minSpeed) / (maxSpeed-minSpeed);
         }
     }
 }
